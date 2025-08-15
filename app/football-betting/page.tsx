@@ -1,0 +1,310 @@
+import Header from "@/components/header"
+import Sidebar from "@/components/sidebar"
+import BottomNavigation from "@/components/bottom-navigation"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Trophy, Clock, Users, Target, Star, TrendingUp } from "lucide-react"
+
+export default function FootballBettingPage() {
+  const matches = [
+    {
+      id: 1,
+      team1: "Manchester City",
+      team2: "Liverpool",
+      league: "Premier League",
+      time: "3:00 PM",
+      status: "Live",
+      odds: { home: 2.1, draw: 3.2, away: 2.8 },
+      score: "1-1",
+      minute: "67'",
+    },
+    {
+      id: 2,
+      team1: "Barcelona",
+      team2: "Real Madrid",
+      league: "La Liga",
+      time: "8:00 PM",
+      status: "Upcoming",
+      odds: { home: 2.3, draw: 3.1, away: 2.9 },
+      score: null,
+      minute: null,
+    },
+    {
+      id: 3,
+      team1: "Bayern Munich",
+      team2: "Borussia Dortmund",
+      league: "Bundesliga",
+      time: "5:30 PM",
+      status: "Upcoming",
+      odds: { home: 1.8, draw: 3.5, away: 4.2 },
+      score: null,
+      minute: null,
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-amber-950 to-black">
+      <Header />
+
+      <div className="flex pt-16">
+        <div className="hidden lg:block">
+          <Sidebar />
+        </div>
+
+        <main className="flex-1 p-4 lg:p-6 pb-20 md:pb-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
+                <Trophy className="w-4 h-4 text-black" />
+              </div>
+              <h1 className="text-2xl lg:text-3xl font-bold text-white">FOOTBALL BETTING</h1>
+            </div>
+
+            {/* Featured Match */}
+            <Card className="bg-gradient-to-r from-blue-600 to-purple-600 border-0 p-6 mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <Badge className="bg-red-600 text-white">LIVE - 67'</Badge>
+                <div className="flex items-center gap-2 text-white">
+                  <Users className="w-4 h-4" />
+                  <span className="text-sm">89.5K watching</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-white mb-2">Manchester City</h3>
+                  <p className="text-white/80">Premier League</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-4xl font-bold text-white mb-2">1 - 1</p>
+                  <Button className="bg-white text-blue-600 hover:bg-gray-100">Watch Live & Bet</Button>
+                </div>
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-white mb-2">Liverpool</h3>
+                  <p className="text-white/80">Premier League</p>
+                </div>
+              </div>
+            </Card>
+
+            <Tabs defaultValue="upcoming" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-4 bg-amber-950/50 border border-amber-800">
+                <TabsTrigger
+                  value="upcoming"
+                  className="data-[state=active]:bg-amber-600 data-[state=active]:text-black"
+                >
+                  Upcoming
+                </TabsTrigger>
+                <TabsTrigger value="live" className="data-[state=active]:bg-amber-600 data-[state=active]:text-black">
+                  Live
+                </TabsTrigger>
+                <TabsTrigger
+                  value="leagues"
+                  className="data-[state=active]:bg-amber-600 data-[state=active]:text-black"
+                >
+                  Leagues
+                </TabsTrigger>
+                <TabsTrigger
+                  value="markets"
+                  className="data-[state=active]:bg-amber-600 data-[state=active]:text-black"
+                >
+                  Markets
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="upcoming" className="space-y-4">
+                {matches.map((match) => (
+                  <Card key={match.id} className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <Badge variant="secondary" className="bg-blue-600/20 text-blue-400">
+                            {match.league}
+                          </Badge>
+                          <div className="flex items-center gap-1 text-amber-400">
+                            <Clock className="w-4 h-4" />
+                            <span className="text-sm">{match.time}</span>
+                          </div>
+                          {match.status === "Live" && (
+                            <Badge className="bg-red-600 text-white">LIVE {match.minute}</Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <span className="text-white font-semibold">{match.team1}</span>
+                          {match.score ? (
+                            <span className="text-amber-400 font-bold">{match.score}</span>
+                          ) : (
+                            <span className="text-amber-400">vs</span>
+                          )}
+                          <span className="text-white font-semibold">{match.team2}</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-black bg-transparent"
+                        >
+                          1 {match.odds.home}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-black bg-transparent"
+                        >
+                          X {match.odds.draw}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-black bg-transparent"
+                        >
+                          2 {match.odds.away}
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </TabsContent>
+
+              <TabsContent value="live" className="space-y-4">
+                <Card className="bg-amber-950/50 border-amber-800 p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <Badge className="bg-red-600 text-white">LIVE - 67'</Badge>
+                    <div className="flex items-center gap-2 text-amber-400">
+                      <Users className="w-4 h-4" />
+                      <span className="text-sm">89.5K watching</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-4 mb-2">
+                        <span className="text-white font-semibold">Manchester City</span>
+                        <span className="text-amber-400 font-bold text-xl">1 - 1</span>
+                        <span className="text-white font-semibold">Liverpool</span>
+                      </div>
+                      <p className="text-amber-200 text-sm">Premier League</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                        City Win 2.8
+                      </Button>
+                      <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                        Draw 3.1
+                      </Button>
+                      <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                        Liverpool 2.4
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="leagues" className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Star className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">Premier League</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      England's top football division with the best teams and players.
+                    </p>
+                    <Badge className="bg-green-600/20 text-green-400">38 Matches</Badge>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Trophy className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">La Liga</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      Spain's premier football league featuring Barcelona and Real Madrid.
+                    </p>
+                    <Badge className="bg-blue-600/20 text-blue-400">38 Matches</Badge>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Target className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">Bundesliga</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      Germany's top football league known for high-scoring matches.
+                    </p>
+                    <Badge className="bg-purple-600/20 text-purple-400">34 Matches</Badge>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <TrendingUp className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">Serie A</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      Italy's top football division with tactical and defensive play.
+                    </p>
+                    <Badge className="bg-orange-600/20 text-orange-400">38 Matches</Badge>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Users className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">Champions League</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      Europe's premier club competition with the best teams.
+                    </p>
+                    <Badge className="bg-yellow-600/20 text-yellow-400">Elite</Badge>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Clock className="w-6 h-6 text-amber-500" />
+                      <h3 className="text-lg font-bold text-white">World Cup</h3>
+                    </div>
+                    <p className="text-amber-100 text-sm mb-4">
+                      The biggest football tournament featuring national teams.
+                    </p>
+                    <Badge className="bg-red-600/20 text-red-400">Special</Badge>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="markets" className="space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <h3 className="text-lg font-bold text-white mb-4">Popular Markets</h3>
+                    <div className="space-y-2 text-amber-100 text-sm">
+                      <p>• Match Result (1X2)</p>
+                      <p>• Both Teams to Score</p>
+                      <p>• Over/Under Goals</p>
+                      <p>• Correct Score</p>
+                      <p>• First Goal Scorer</p>
+                      <p>• Half Time/Full Time</p>
+                      <p>• Asian Handicap</p>
+                    </div>
+                  </Card>
+
+                  <Card className="bg-amber-950/50 border-amber-800 p-6">
+                    <h3 className="text-lg font-bold text-white mb-4">Live Markets</h3>
+                    <div className="space-y-2 text-amber-100 text-sm">
+                      <p>• Next Goal Scorer</p>
+                      <p>• Total Goals (Live)</p>
+                      <p>• Next Card/Corner</p>
+                      <p>• Time of Next Goal</p>
+                      <p>• Match Result (Live)</p>
+                      <p>• Player to be Booked</p>
+                      <p>• Penalty to be Awarded</p>
+                    </div>
+                  </Card>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </main>
+      </div>
+
+      <BottomNavigation currentPage="sportsbook" />
+    </div>
+  )
+}
