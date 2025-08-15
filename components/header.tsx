@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 
@@ -10,29 +10,30 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   const sports = [
-    { name: "Cricket", icon: "🏏", color: "bg-red-600" },
-    { name: "Football", icon: "⚽", color: "bg-black" },
-    { name: "Tennis", icon: "🎾", color: "bg-green-600" },
-    { name: "Kabaddi", icon: "🤼", color: "bg-blue-600" },
-    { name: "Basketball", icon: "🏀", color: "bg-orange-600" },
-    { name: "Baseball", icon: "⚾", color: "bg-white" },
-    { name: "GreyHound", icon: "🐕", color: "bg-gray-600" },
-    { name: "Horse Race", icon: "🐎", color: "bg-amber-700" },
-    { name: "Volleyball", icon: "🏐", color: "bg-blue-500" },
-    { name: "Darts", icon: "🎯", color: "bg-red-500" },
-    { name: "Futsal", icon: "⚽", color: "bg-black" },
-    { name: "Table Tennis", icon: "🏓", color: "bg-red-600" },
-    { name: "Binary", icon: "📊", color: "bg-purple-600" },
-    { name: "Politics", icon: "🗳️", color: "bg-purple-700" },
-    { name: "Ice Hockey", icon: "🏒", color: "bg-black" },
-    { name: "MMA", icon: "🥊", color: "bg-black" },
-    { name: "Rugby", icon: "🏉", color: "bg-red-600" },
-    { name: "Multi Markets", icon: "📈", color: "bg-green-600" },
+    { name: "Cricket", icon: "🏏", color: "bg-red-600", link: "/cricket-betting" },
+    { name: "Football", icon: "⚽", color: "bg-black", link: "/football-betting" },
+    { name: "Tennis", icon: "🎾", color: "bg-green-600", link: "/tennis-betting" },
+    { name: "Kabaddi", icon: "🤼", color: "bg-blue-600", link: "/sportsbook" },
+    { name: "Basketball", icon: "🏀", color: "bg-orange-600", link: "/basketball-betting" },
+    { name: "Baseball", icon: "⚾", color: "bg-white", link: "/sportsbook" },
+    { name: "GreyHound", icon: "🐕", color: "bg-gray-600", link: "/virtual-sports" },
+    { name: "Horse Race", icon: "🐎", color: "bg-amber-700", link: "/virtual-sports" },
+    { name: "Volleyball", icon: "🏐", color: "bg-blue-500", link: "/sportsbook" },
+    { name: "Darts", icon: "🎯", color: "bg-red-500", link: "/sportsbook" },
+    { name: "Futsal", icon: "⚽", color: "bg-black", link: "/sportsbook" },
+    { name: "Table Tennis", icon: "🏓", color: "bg-red-600", link: "/sportsbook" },
+    { name: "Binary", icon: "📊", color: "bg-purple-600", link: "/multi-markets" },
+    { name: "Politics", icon: "🗳️", color: "bg-purple-700", link: "/sportsbook" },
+    { name: "Ice Hockey", icon: "🏒", color: "bg-black", link: "/sportsbook" },
+    { name: "MMA", icon: "🥊", color: "bg-black", link: "/sportsbook" },
+    { name: "Rugby", icon: "🏉", color: "bg-red-600", link: "/sportsbook" },
+    { name: "Multi Markets", icon: "📈", color: "bg-green-600", link: "/multi-markets" },
   ]
 
   return (
     <header className="bg-black/90 border-b border-amber-600/30 px-3 py-2 fixed top-0 left-0 right-0 z-50">
       <div className="flex items-center justify-between">
+        
         <div className="flex items-center space-x-3">
           {/* Mobile Menu Button */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -42,6 +43,7 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-80 bg-black/95 border-amber-600/30 p-0">
+              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex items-center justify-between p-4 border-b border-amber-600/30">
                 <div className="text-amber-400 font-bold text-xl">
                   REDDYCLUB
@@ -53,22 +55,20 @@ export default function Header() {
               </div>
 
               <div className="p-3 h-full overflow-y-auto">
-                <div className="space-y-1">
-                  {sports.map((sport, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center space-x-3 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors touch-manipulation"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <div
-                        className={`w-6 h-6 rounded-full ${sport.color} flex items-center justify-center text-xs flex-shrink-0`}
-                      >
-                        {sport.icon}
-                      </div>
-                      <span className="text-white text-sm truncate">{sport.name}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="space-y-1 md:space-y-2">
+        {sports.map((sport, index) => (
+          <Link key={index} href={sport.link} onClick={() => setIsOpen(false)}>
+            <div className="flex items-center space-x-2 md:space-x-3 p-2 md:p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors touch-manipulation">
+              <div
+                className={`w-5 h-5 md:w-6 md:h-6 rounded-full ${sport.color} flex items-center justify-center text-xs flex-shrink-0`}
+              >
+                {sport.icon}
+              </div>
+              <span className="text-white text-xs md:text-sm truncate">{sport.name}</span>
+            </div>
+          </Link>
+        ))}
+      </div>
 
                 <div className="mt-8 pt-4 border-t border-amber-600/30">
                   <h3 className="text-gray-400 text-xs uppercase tracking-wider mb-4">Other Menu</h3>
@@ -161,6 +161,48 @@ export default function Header() {
                       </div>
                     </Link>
                   </div>
+
+                  <div className="mt-4 pt-3 border-t border-amber-600/20">
+            <h4 className="text-gray-400 text-xs uppercase tracking-wider mb-2">Casino Games</h4>
+            <div className="space-y-1">
+              <Link href="/live-casino" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">Live Casino</span>
+                </div>
+              </Link>
+              <Link href="/slot-games" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">Slot Games</span>
+                </div>
+              </Link>
+              <Link href="/table-games" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">Table Games</span>
+                </div>
+              </Link>
+              <Link href="/card-games" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">Card Games</span>
+                </div>
+              </Link>
+              <Link href="/jackpot-games" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">Jackpot Games</span>
+                </div>
+              </Link>
+              <Link href="/new-games" onClick={() => setIsOpen(false)}>
+                <div className="flex items-center space-x-2 p-2 hover:bg-amber-600/20 rounded cursor-pointer transition-colors text-xs">
+                  <span className="text-amber-400">•</span>
+                  <span className="text-white">New Games</span>
+                </div>
+              </Link>
+            </div>
+          </div>
 
                   <div className="mt-6 pt-4 border-t border-amber-600/30">
                     <h3 className="text-gray-400 text-xs uppercase tracking-wider mb-4">Security & Logout</h3>

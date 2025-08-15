@@ -18,7 +18,7 @@ export default function HomePage() {
 
       <div className="lg:hidden pt-16">
         <MobileContent />
-        <BottomNavigation />
+        <BottomNavigation currentPage="home" />
       </div>
     </div>
   )
